@@ -1,0 +1,37 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Guard against raw data and large files
+        run: |
+          bad=$(git ls-files | grep -E '\.dbn|\.parquet$' || true)
+          if [ -n "$bad" ]; then
+            echo "Tracked raw data files (*.dbn*, *.parquet) are not allowed:"
+            echo "$bad"
+            exit 1
+          fi
+          big=""
+          while IFS= read -r f; do
+            case "$f" in tests/fixtures/*) continue ;; esac
+            [ -f "$f" ] || continue
+            size=$(wc -c < "$f")
+            if [ "$size" -gt 5242880 ]; then big="$big$f ($size bytes)"$'\n'; fi
+          done < <(git ls-files)
+          if [ -n "$big" ]; then
+            echo "Tracked files over 5 MB outside tests/fixtures:"
+            printf '%s' "$big"
+            exit 1
+          fi
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pyright
+      - run: uv run pytest -m "not slow"

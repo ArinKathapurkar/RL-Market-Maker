@@ -31,7 +31,7 @@ htmlcov/
 !.env.example
 
 # Raw + normalized market data (licensing: never commit)
-data/
+/data/
 *.dbn
 *.dbn.zst
 

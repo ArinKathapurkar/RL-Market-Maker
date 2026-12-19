@@ -70,7 +70,7 @@ None. Q1–Q5 were resolved on 2026-12-19; see `docs/decisions.md` §e. Each res
   - ruff and pyright pass on the empty packages.
 - verify: `uv sync && uv run pytest tests/unit/test_scaffold.py -q --strict-markers && uv run ruff check . && uv run ruff format --check . && uv run pyright && test ! -d src`
 - gate: none
-- status: todo
+- status: done
 
 ## T2: Normalized event schema, unit conversions and named errors
 - wave: 1 / milestone: M1.1 / depends_on: T1 / agent: test-writer → implementer
@@ -113,7 +113,7 @@ None. Q1–Q5 were resolved on 2026-12-19; see `docs/decisions.md` §e. Each res
   - no float appears in the conversion paths (Decimal or int only).
 - verify: `uv run pytest tests/unit/test_schema.py tests/unit/test_errors.py -q && uv run ruff check rlmm tests && uv run ruff format --check rlmm tests && uv run pyright rlmm/data/schema.py rlmm/errors.py`
 - gate: none
-- status: todo
+- status: done
 
 ## T3: Pydantic config models and default.yaml
 - wave: 1 / milestone: M1.1 / depends_on: T1 / agent: test-writer → implementer
@@ -151,7 +151,7 @@ None. Q1–Q5 were resolved on 2026-12-19; see `docs/decisions.md` §e. Each res
   - `config_hash` is stable across key order.
 - verify: `uv run pytest tests/unit/test_config.py -q && uv run ruff check rlmm tests && uv run ruff format --check rlmm tests && uv run pyright rlmm/config.py`
 - gate: none
-- status: todo
+- status: done
 
 ## T4: Shared interfaces: Strategy, Quote, Obs and engine record types
 - wave: 1 / milestone: M1.1 / depends_on: T1 / agent: test-writer → implementer
@@ -201,7 +201,7 @@ None. Q1–Q5 were resolved on 2026-12-19; see `docs/decisions.md` §e. Each res
     - an explicit False wins.
 - verify: `uv run pytest tests/unit/test_strategy_base.py tests/unit/test_engine_types.py -q && uv run ruff check engine rlmm tests && uv run ruff format --check engine rlmm tests && uv run pyright rlmm/strategies/base.py engine/_types.py`
 - gate: none
-- status: todo
+- status: done
 
 ## T5: Synthetic LOBSTER-format fixture generator
 - wave: 1 / milestone: M1.1 / depends_on: T2 / agent: test-writer → implementer
@@ -226,7 +226,7 @@ None. Q1–Q5 were resolved on 2026-12-19; see `docs/decisions.md` §e. Each res
   - the committed fixture equals the output of `uv run python scripts/make_fixture.py`.
 - verify: `uv run pytest tests/unit/test_synthetic.py -q && uv run python scripts/make_fixture.py --check && uv run ruff check rlmm scripts tests && uv run pyright rlmm/data/synthetic.py`
 - gate: none
-- status: todo
+- status: done
 
 ## T6: CLI skeleton, CI workflow and TODOS.md
 - wave: 1 / milestone: M1.1 / depends_on: T1, T3 / agent: test-writer → implementer
@@ -257,7 +257,7 @@ None. Q1–Q5 were resolved on 2026-12-19; see `docs/decisions.md` §e. Each res
     - the leftover-mark flip, marked done by spec.
 - verify: `uv run pytest tests/unit/test_cli.py tests/unit/test_ci_config.py -q && uv run rlmm --help && uv run ruff check rlmm tests && uv run pyright rlmm/cli.py`
 - gate: none
-- status: todo
+- status: done
 
 ---
 

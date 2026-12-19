@@ -1,0 +1,74 @@
+seed: 0
+results_version: v1
+session:
+  tz: America/New_York
+  start: "10:00"
+  quote_stop: "15:25"
+  flatten_end: "15:29:30"
+  end: "15:30"
+  flatten_interval_s: 10
+  leftover_penalty_ticks: 2
+  episode_minutes: 30
+  episode_flatten_minutes: 5
+rules:
+  clock_ms: 100
+  quote_size: 100
+  inventory_cap: 1000
+  max_offset: 5
+engine:
+  queue_model: back
+  prob_power: 2
+  id_aware: null
+  latency_entry_ms: 1
+  latency_md_ms: 0
+  source: mbo
+fees:
+  maker_rebate: "0.0020"
+  taker_fee: "0.0030"
+data:
+  lobster_dir: data/raw/lobster
+  lobster_date: 2012-06-21
+  lobster_tickers: [MSFT, AAPL]
+  lobster_levels: 10
+  databento_dataset: XNAS.ITCH
+  databento_schema: mbo
+  tickers: []
+  n_days: 20
+  credits_limit_usd: 125.0
+  split: [12, 3, 5]
+  fallbacks: ["1_ticker", "10_days", mbp10]
+tuning:
+  penalty_lambda: 1.0e-4
+  mode: isolated
+  max_configs: 64
+  grids:
+    fixed:
+      offset: [1, 2, 3, 4, 5]
+    skew:
+      coefficient: [0, 0.25, 0.5, 1, 2]
+      offset: [1, 2, 3, 4, 5]
+    avellaneda:
+      gamma: [0.001, 0.002682695795, 0.00719685673, 0.01930697729, 0.05179474679, 0.1389495494, 0.372759372, 1.0]
+    microprice:
+      offset: [0, 1, 2, 3]
+ppo:
+  generations: 5
+  steps_per_generation: 2000000
+  n_envs: 4
+  eps_scripted: 0.2
+  opponent_count: [1, 4]
+  reward_eta: 0.5
+  max_sanity_configs: 4
+  n_actions: 49
+eval:
+  arena_seats: [fixed, skew, avellaneda, microprice, ppo]
+  arena_seeds: 3
+  sensitivity_queue_models: [front, back, probabilistic]
+  sensitivity_fees: [default, zero]
+  sensitivity_seeds: 1
+  bootstrap_resamples: 10000
+  ci_level: 0.95
+  block_minutes: 30
+  regime_window_minutes: 5
+  trend_efficiency_threshold: 0.5
+  adverse_horizons_ms: [1000, 10000]

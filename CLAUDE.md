@@ -126,6 +126,28 @@ GLOBAL VERIFY can't pass until the scaffold task creates `pyproject.toml`.
   1. Run GLOBAL VERIFY.
   2. **Stop for the user's review** before starting the next wave.
 
+### Reporting (orchestrator only)
+The user wants to see what the orchestrator is doing at every step.
+1. Before each wave, print a dispatch table:
+   `| Task | Title | Agent(s) | Runs in parallel with | Verify command |`
+   and one sentence on what this wave delivers toward its milestone.
+2. As each task moves, print ONE line, e.g.:
+   - `[T5] test-writer → 6 tests written, failing as expected`
+   - `[T5] implementer → done, verify ✅ (6/6)`
+   - `[T5] reviewer → clean ✓` or `[T5] reviewer → changes-needed: <1-line summary> → retry 1/2`
+3. Mirror progress in the cmux sidebar via Bash (skip silently if cmux isn't available):
+   - `cmux set-status wave "Wave N: k/m done" --icon hammer`
+   - `cmux set-progress <done/total> --label "Wave N"`
+   - `cmux log --level success|error --source T<n> "<same 1-line update>"`
+4. After each wave, print a wave report:
+   - what was built (plain English, 3–5 bullets);
+   - table: task | status | tests | review verdict | retries;
+   - GLOBAL VERIFY result;
+   - deviations from PLAN.md and why;
+   - what's next and any upcoming HUMAN gates.
+   Then commit `wave N: <summary>` and run `cmux notify`.
+5. Never summarize a subagent's work as "done" without its verify result.
+
 ## 5. Rules for all agents (orchestrator and every subagent)
 - Never edit files outside your task's `owns`.
 - Never weaken, skip, xfail or delete tests to make them pass. Never loosen tolerances or verify commands either.
