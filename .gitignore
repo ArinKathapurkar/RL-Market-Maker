@@ -1,0 +1,67 @@
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Python / uv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.python-version.local
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.hypothesis/
+.benchmarks/
+.coverage
+htmlcov/
+*.nbi
+*.nbc
+
+# Secrets
+.env*
+!.env.example
+
+# Raw + normalized market data (licensing: never commit)
+data/
+*.dbn
+*.dbn.zst
+
+# Model checkpoints, training runs, logs
+checkpoints/
+runs/
+tensorboard/
+*.pt
+*.pth
+*.ckpt
+logs/
+*.log
+
+# results/: track small summaries (json/csv/md/png), ignore large artifacts
+results/**/*.npz
+results/**/*.npy
+results/**/*.parquet
+results/**/*.pt
+results/**/*.pkl
+results/**/*.zip
+results/**/*.dbn
+results/**/*.zst
+results/**/*.h5
+
+# Dashboard
+dashboard/node_modules/
+dashboard/dist/
+dashboard/playwright-report/
+dashboard/test-results/
+.vercel/
+
+# Claude Code local settings (personal)
+.claude/settings.local.json

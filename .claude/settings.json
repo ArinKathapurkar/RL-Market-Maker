@@ -1,0 +1,24 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v cmux >/dev/null && cmux notify --title \"RL-Market-Maker\" --body \"Agent finished\" || true"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v cmux >/dev/null && cmux notify --title \"RL-Market-Maker\" --body \"Agent needs input\" || true"
+          }
+        ]
+      }
+    ]
+  }
+}
