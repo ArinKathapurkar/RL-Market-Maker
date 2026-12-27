@@ -345,6 +345,13 @@ M2 (game theory) is unchanged and comes after M1.5.
   - daily Sharpe = mean ÷ std of daily PnL × √252.
 - Blocks: T27.
 
+**Q6. Probabilistic queue update and clamp when bots share a level (raised in T11 review).**
+> **[USER] 2026-12-26:** chose "Shadow-only x".
+- Decided: in the c·x² update, x = the bot's **shadow** (historical) volume ahead ÷ the **shadow** depth at the level, measured before the cancel. Bot volume is excluded on both sides. A bot's update is then identical whether or not other bots are present (Arena = isolated). Bot volume ahead stays exact (it changes only when those bots fill, cancel or resize).
+- Clamp (orchestrator, follows from [DD] "depth still ahead of the bot"): the shadow part of `volume_ahead` is bounded by the shadow depth at the level, so bots behind never loosen it. Reported `volume_ahead` = shadow part + bots ahead.
+- LOBSTER resync (orchestrator, follows from §f "aggregates predate every known order"): aggregate pre-window depth revealed at a level where a bot already rests goes **ahead** of that bot.
+- Affects: T11 (oracle), T12 (numba twin).
+
 ## f) Definitions added while writing PLAN.md
 
 These follow directly from §a–§d and introduce no new policy.

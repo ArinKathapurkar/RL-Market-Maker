@@ -6,3 +6,6 @@
 - T20: store.write_events rejects events outside the UTC date; settle which Databento timestamp (ts_event vs ts_recv; start-of-day snapshot) is stored.
 - CI: real_data tests are collected under -m 'not slow' and skip only when files are absent. Fine in CI; they run locally once the sample is downloaded.
 - pyproject (no owner): add [tool.ruff.lint.isort] known-first-party = ["rlmm","engine"] so import classification doesn't depend on whether a module exists yet.
+- T20: check the Databento event ordering around fills; cancel rows between a sweep's executions would split aggressor groups (T9 review).
+- T20/MBP-10 loader: ReferenceKernel puts ANY negative-ID ADD ahead of resting bots (R13, decisions.md Q6). Loaders must use negative IDs only for true pre-window aggregates.
+- T12: c·x² denominator is max(sa,S); overflow-safe n=2 needs min(sa,S) as the numerator sa.

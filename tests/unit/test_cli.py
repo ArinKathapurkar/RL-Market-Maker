@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib
 import importlib.abc
 import importlib.util
+import re
 import sys
 import types
 from pathlib import Path
@@ -12,9 +13,11 @@ from typing import Any
 
 import pytest
 import typer
+import typer.rich_utils
 from typer.testing import CliRunner
 
 runner = CliRunner()
+ANSI_ESCAPE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 
 # command -> (module path, function name)
 SIMPLE_TARGETS: dict[str, tuple[str, str]] = {
@@ -36,6 +39,22 @@ def _app() -> typer.Typer:
     app = cli.app
     assert isinstance(app, typer.Typer)
     return app
+
+
+def _plain_help(monkeypatch: pytest.MonkeyPatch) -> str:
+    """Return `--help` output with no color and a fixed width, whatever the environment (CI)."""
+    for var in ("FORCE_COLOR", "PY_COLORS", "GITHUB_ACTIONS"):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setenv("NO_COLOR", "1")
+    monkeypatch.setenv("TERM", "dumb")
+    monkeypatch.setenv("COLUMNS", "200")
+    # Typer reads these from the environment once, at import, so patch the cached values too.
+    monkeypatch.setattr(typer.rich_utils, "FORCE_TERMINAL", False)
+    monkeypatch.setattr(typer.rich_utils, "COLOR_SYSTEM", None)
+    monkeypatch.setattr(typer.rich_utils, "MAX_WIDTH", 200)
+    result = runner.invoke(_app(), ["--help"], color=False)
+    assert result.exit_code == 0
+    return ANSI_ESCAPE.sub("", result.output)
 
 
 def _install_fake(
@@ -80,13 +99,12 @@ def test_registered_commands_are_exactly_six() -> None:
     assert len(click_cmd.commands) == 6  # type: ignore[attr-defined]
 
 
-def test_help_lists_exactly_the_six_commands() -> None:
-    result = runner.invoke(_app(), ["--help"])
-    assert result.exit_code == 0
+def test_help_lists_exactly_the_six_commands(monkeypatch: pytest.MonkeyPatch) -> None:
+    output = _plain_help(monkeypatch)
     for name in EXPECTED_COMMANDS:
-        assert name in result.output
+        assert name in output
     # No extra commands: parse the Commands panel lines (rich box or plain).
-    after = result.output.split("Commands", 1)[1]
+    after = output.split("Commands", 1)[1]
     found = set()
     for line in after.splitlines():
         stripped = line.strip().strip("│|").strip()

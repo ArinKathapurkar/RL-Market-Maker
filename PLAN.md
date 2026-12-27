@@ -369,7 +369,7 @@ None. Q1–Q5 were resolved on 2026-12-19; see `docs/decisions.md` §e. Each res
   - it is numba-compatible (`@njit(cache=True)` core).
 - verify: `uv run pytest tests/unit/test_aggressor.py -q && uv run ruff check engine tests && uv run pyright engine/_aggressor.py`
 - gate: none
-- status: todo
+- status: done
 
 ## T10: numba array shadow book
 - wave: 3 / milestone: M1.2 / depends_on: T4, T8 / agent: test-writer → implementer
@@ -391,7 +391,7 @@ None. Q1–Q5 were resolved on 2026-12-19; see `docs/decisions.md` §e. Each res
   - it runs on the synthetic fixture.
 - verify: `uv run pytest tests/unit/test_book.py tests/property/test_book_differential.py -q && uv run ruff check engine tests && uv run pyright engine/book.py`
 - gate: none
-- status: todo
+- status: done
 
 ## T11: Reference matching kernel (readable spec)
 - wave: 3 / milestone: M1.2 / depends_on: T8, T9 / agent: test-writer → implementer
@@ -428,7 +428,7 @@ None. Q1–Q5 were resolved on 2026-12-19; see `docs/decisions.md` §e. Each res
   - `volume_ahead < 0` raises `InvariantError`.
 - verify: `uv run pytest tests/unit/test_ref_sweep.py tests/unit/test_ref_queue.py tests/unit/test_ref_ops.py -q && uv run ruff check engine tests && uv run pyright engine/reference.py`
 - gate: none
-- status: todo
+- status: done
 
 ---
 
