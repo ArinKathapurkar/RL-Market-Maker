@@ -294,7 +294,7 @@ None. Q1–Q5 were resolved on 2026-12-19; see `docs/decisions.md` §e. Each res
   - it runs on `tests/fixtures/synthetic`.
 - verify: `uv run pytest tests/unit/test_lobster.py -q && uv run ruff check rlmm tests && uv run pyright rlmm/data/lobster.py`
 - gate: none
-- status: todo
+- status: done
 
 ## T8: Reference shadow book (pure Python)
 - wave: 2 / milestone: M1.1 / depends_on: T2, T4 / agent: test-writer → implementer
@@ -322,7 +322,7 @@ None. Q1–Q5 were resolved on 2026-12-19; see `docs/decisions.md` §e. Each res
   - `top_n` ordering is correct on both sides.
 - verify: `uv run pytest tests/unit/test_reference_book.py -q && uv run ruff check engine tests && uv run pyright engine/reference.py`
 - gate: none
-- status: todo
+- status: done
 
 ## T8b: Parquet store and LOBSTER rebuild check
 - wave: 2 / milestone: M1.1 / depends_on: T7, T8 / agent: test-writer → implementer
@@ -343,7 +343,7 @@ None. Q1–Q5 were resolved on 2026-12-19; see `docs/decisions.md` §e. Each res
   - the real-day test (`@pytest.mark.real_data`, MSFT and AAPL 2012-06-21 under `data/raw/lobster/`) passes the same check when the files are present.
 - verify: `uv run pytest tests/unit/test_store.py tests/integration/test_lobster_rebuild.py -q -m "not real_data" && uv run ruff check rlmm tests && uv run pyright rlmm/data/store.py`
 - gate: HUMAN. Only for the `real_data` run: the user downloads the LOBSTER sample (N5). Code and CI run on the synthetic fixture with no gate.
-- status: todo
+- status: done
 
 ---
 

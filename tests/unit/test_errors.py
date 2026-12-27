@@ -1,6 +1,7 @@
 """Unit tests for the named exceptions in rlmm.errors (T2)."""
 
 import pytest
+
 from rlmm.errors import (
     BentoAuthError,
     BudgetExceeded,

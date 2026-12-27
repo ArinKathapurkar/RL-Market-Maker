@@ -9,6 +9,8 @@ from decimal import Decimal
 
 import numpy as np
 import pytest
+
+from rlmm.data import schema
 from rlmm.data.schema import (
     ASK,
     BID,
@@ -23,8 +25,6 @@ from rlmm.data.schema import (
     ticks_to_dollars,
 )
 from rlmm.errors import DataFormatError
-
-from rlmm.data import schema
 
 TICK = Decimal("0.01")
 
