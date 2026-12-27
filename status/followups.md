@@ -9,3 +9,15 @@
 - T20: check the Databento event ordering around fills; cancel rows between a sweep's executions would split aggressor groups (T9 review).
 - T20/MBP-10 loader: ReferenceKernel puts ANY negative-ID ADD ahead of resting bots (R13, decisions.md Q6). Loaders must use negative IDs only for true pre-window aggregates.
 - T12: c·x² denominator is max(sa,S); overflow-safe n=2 needs min(sa,S) as the numerator sa.
+- T32: results json_schema() has only $defs (no root $ref); json-schema-to-typescript likely needs unreachableDefinitions: true.
+- T18: results_hash depends on day order, so emit days in a deterministic order; normalize -0.0; mark or refuse a dirty git tree when supplying git_sha.
+- T18: the "permutation log" has no DayOutcome field from T13; T18 must define where it is recorded (see the T13 implementer notes).
+- T12: Simulator constructs engine.match.NumbaKernel(params, price_lo=, price_hi=, max_orders=); price range = hist min/max ±1000 ticks; max_orders = len(events)+2·n_bots. T13 tests must also run against numba once T12 lands.
+- T34 README limitations: the first flatten take is sized at send time, so a fill in the 1 ms window can overshoot by ≤100 shares (T13 S6).
+- T13/T18: test_a_repeated_tie_is_sticky spies on ReferenceKernel.run, so it is reference-only. Any numba-backend rerun of the sim tests must exclude or adapt it.
+- T13/T3: reject rules.clock_ms <= 0 (Simulator.__init__ or AgentRules validation), since it currently hangs advance_to; drop the duplicate kernel flush at grid ts (sim.py:339-343).
+- T10: make the engine.book helpers T12 imports (_probe, _REASONS, layout constants) public.
+- numba cache: after editing engine/book.py, clear engine/__pycache__ (cache=True does not track callee changes).
+- T12: EXEC_VISIBLE with an unknown side is accepted silently by the numba kernel (the reference raises KeyError). Both should raise a named InvariantError or DataFormatError.
+- T12: no test covers level depth >3e9 (the _MAX_SMALL_DEPTH threshold mutant survives).
+- T18 (IMPORTANT): kernel throughput at the Simulator call pattern (one run() per 100 ms) measured ~923k ev/s vs 3.5M single-call; the ≥1M isolated target must be measured at Simulator level.

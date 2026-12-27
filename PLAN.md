@@ -12,6 +12,7 @@
   - `dashboard/` is a static React app; one Typer CLI ties it together.
 - **Single source of truth for spec values and decisions:** `docs/decisions.md`. Cite its §d (spec snapshot), §b (decided N1–N17), §e (decided Q1–Q5) and §f (definitions). Precedence: user answers > `docs/eng-review.md` > `docs/eng-review-addendum.md` > `docs/design.md`.
 - **Process:** CLAUDE.md §4–5. When a task has `agent: test-writer → implementer`, test-writer writes the failing tests (the `tests/` files in `owns`) first, then implementer writes the rest.
+- **User-owned tasks (`agent: user`):** T24–T26 (the RL work in `rlmm/rl/` and `rlmm/strategies/ppo.py`) are written by the user. The orchestrator never dispatches subagents for them and never edits their `owns`. When wave 7 is reached, it stops and hands over to the user. Once the user says a task is done, the orchestrator runs that task's `verify` and sends it to `reviewer` (if the user wants a review), then marks it done. Tasks that depend on T26 (T30) wait for it. The interfaces and done_when in those blocks stay the contract that the rest of the pipeline relies on.
 - **GLOBAL VERIFY:**
 ```bash
 uv sync && uv run ruff check . && uv run ruff format --check . && uv run pyright && uv run pytest -m "not slow" && { [ ! -f dashboard/package.json ] || { npm --prefix dashboard ci && npm --prefix dashboard run lint && npm --prefix dashboard run build && npm --prefix dashboard test; }; }
@@ -34,7 +35,7 @@ None. Q1–Q5 were resolved on 2026-12-19; see `docs/decisions.md` §e. Each res
 | 4 | M1.2 Engine | T12–T14 |
 | 5 | M1.3 Baselines, Isolated & Arena | T15–T19 |
 | 6 | M1.4 Real data & PPO | T20–T23 |
-| 7 | M1.4 Real data & PPO | T24–T26 |
+| 7 | M1.4 Real data & PPO | T24–T26 (**user-owned**) |
 | 8 | M1.5 Results & ship | T27–T30 |
 | 9 | M1.5 Results & ship | T31–T34 |
 | 10 | M1.5 Results & ship | T35–T38 |
@@ -447,7 +448,7 @@ None. Q1–Q5 were resolved on 2026-12-19; see `docs/decisions.md` §e. Each res
   - no Python objects inside the `@njit` functions.
 - verify: `uv run pytest tests/property/test_kernel_differential.py -q && uv run pytest tests/benchmarks/test_kernel_throughput.py -m slow -q && uv run ruff check engine tests && uv run pyright engine/match.py`
 - gate: none
-- status: todo
+- status: done
 
 ## T13: Simulator: decision loop, pricing, lifecycle, accounting and flatten
 - wave: 4 / milestone: M1.2 / depends_on: T3, T4, T11 / agent: test-writer → implementer
@@ -496,7 +497,7 @@ None. Q1–Q5 were resolved on 2026-12-19; see `docs/decisions.md` §e. Each res
   - the same seed gives identical fills.
 - verify: `uv run pytest tests/unit/test_sim_pricing.py tests/unit/test_sim_lifecycle.py tests/unit/test_sim_accounting.py -q && uv run ruff check engine tests && uv run pyright engine/sim.py engine/__init__.py`
 - gate: none
-- status: todo
+- status: done
 
 ## T14: Results models v1 and run manifest
 - wave: 4 / milestone: M1.2 / depends_on: T3 / agent: test-writer → implementer
@@ -519,7 +520,7 @@ None. Q1–Q5 were resolved on 2026-12-19; see `docs/decisions.md` §e. Each res
   - `json_schema()` contains every model.
 - verify: `uv run pytest tests/unit/test_results.py -q && uv run ruff check rlmm tests && uv run pyright rlmm/eval/results.py`
 - gate: none
-- status: todo
+- status: done
 
 ---
 
@@ -709,7 +710,7 @@ None. Q1–Q5 were resolved on 2026-12-19; see `docs/decisions.md` §e. Each res
 # Wave 7: M1.4 PPO
 
 ## T24: OpponentPool
-- wave: 7 / milestone: M1.4 / depends_on: T15, T16, T17 / agent: test-writer → implementer
+- wave: 7 / milestone: M1.4 / depends_on: T15, T16, T17 / agent: user (hand-written by the user; not delegated)
 - context: This implements N6 sampling:
   - with ε = 0.2, an episode's opponents are all baselines;
   - otherwise each seat is drawn uniformly from baselines plus frozen checkpoints;
@@ -728,7 +729,7 @@ None. Q1–Q5 were resolved on 2026-12-19; see `docs/decisions.md` §e. Each res
 - status: todo
 
 ## T25: Gymnasium market-making env
-- wave: 7 / milestone: M1.4 / depends_on: T13, T21, T24 / agent: test-writer → implementer
+- wave: 7 / milestone: M1.4 / depends_on: T13, T21, T24 / agent: user (hand-written by the user; not delegated)
 - context: Each episode is a 30-minute window from a training day, starting between 10:00 and 15:00, with the last 5 minutes being the flatten. PPO sits in seat 0 against sampled opponents in one Simulator.
   - **Observation** features: inventory/cap, time left, spread, L1 imbalance, 5-minute realized vol, the last 10 mid returns, and own quote distances.
   - **Action:** `Discrete(49)`, a 7×7 grid of (offsets 0–5 or pull) per side.
@@ -748,7 +749,7 @@ None. Q1–Q5 were resolved on 2026-12-19; see `docs/decisions.md` §e. Each res
 - status: todo
 
 ## T26: Population PPO training and the PPOPolicy strategy
-- wave: 7 / milestone: M1.4 / depends_on: T23, T25 / agent: test-writer → implementer
+- wave: 7 / milestone: M1.4 / depends_on: T23, T25 / agent: user (hand-written by the user; not delegated)
 - context: SB3 PPO on `DummyVecEnv` × 4, CPU.
   - **Generations:** 5 × 2M steps; each finished generation's checkpoint joins the OpponentPool.
   - **Sanity configs:** at most 4, run short.
